@@ -6,7 +6,7 @@ ordinary users and an administrator **at the same time**, so it can find the
 authorisation flaws that single-session scanners miss. One example is Broken
 Object Level Authorization (BOLA): user B can read user A's data.
 
-An optional, consent-gated **mitigation layer** uses a large language model to
+An optional, consent-gated **mitigation layer** uses a large language model (LLM) to
 patch confirmed findings in Python source code. It keeps a patch only after a
 re-scan shows that the finding is gone, and rolls it back automatically otherwise.
 
