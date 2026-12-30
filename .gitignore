@@ -4,7 +4,7 @@ code/openrouter_api_key
 *api_key*
 .env
 .env.*
-# Real config holds test-account passwords; commit config.example.yaml instead
+# Real config holds test-account passwords; 
 code/astra_framework/config.yaml
 
 # ---- Python ----
@@ -32,7 +32,7 @@ replicas/**/*.sqlite3
 replicas/crapi/
 replicas/paperless-ngx/
 
-# ---- Local backups and thesis work ----
+# ---- Local backups
 
 replicas_original/
 replicas_snapshots/
@@ -45,7 +45,7 @@ code/astra_framework/organize_testbed_reports.py
 code/astra_framework/evaluation/organize_reports.py
 code/astra_framework/evaluation/remove_duplicates.py
 
-# ---- OS / editor ----
+# ---- OS 
 .DS_Store
 Thumbs.db
 desktop.ini
