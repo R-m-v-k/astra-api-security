@@ -68,14 +68,14 @@ projects (see **Test beds** below).
 git clone https://github.com/<your-username>/<repo-name>.git
 cd <repo-name>\code\astra_framework
 pip install -r requirements.txt
-copy config.example.yaml config.yaml
+
 ```
 
 
 
 ## Running a scan
 
-Scan a target defined in `config.yaml`:
+
 
 ```powershell
 python cli\main.py --target custom_api
