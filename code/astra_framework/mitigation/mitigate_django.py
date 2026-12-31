@@ -84,8 +84,7 @@ class ContainerRemediator(DjangoRemediator):
             return super().restart()
         if not self._sync_into_container():
             return False
-        # read the start time BEFORE restarting, or the comparison below
-        # always sees the same value and wrongly reports "did not restart"
+        
         started = self._started_at()
         if self.image and self.build_dir:
             self.say(f"  [docker] building {self.image} from {self.build_dir}")
