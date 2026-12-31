@@ -170,7 +170,7 @@ class Remediator:
     def scan(self, modules: Optional[List[str]] = None, label: str = ""
              ) -> Optional[List[Finding]]:
         
-        from cli.main import run_scan  # imported lazily; ASTRA itself is untouched
+        from cli.main import run_scan  
         chosen = modules or self.modules
         self.say(f"\n  [scan] {'re-' if label else ''}running ASTRA on {self.target} "
                  f"for {', '.join(chosen)}")
@@ -978,7 +978,7 @@ class Remediator:
             return 0
 
         self.step("PHASE 5  -  FINAL FULL SCAN")
-        self.settle()   # the previous scan just used the login endpoint
+        self.settle()  
         final = self.scan(label="final")
         if final is None:
             self.say("\n  The final scan could not complete, so the result of this "
