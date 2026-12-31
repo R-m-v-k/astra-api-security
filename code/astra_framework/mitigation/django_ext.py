@@ -84,8 +84,7 @@ class DjangoProjectIndex(ProjectIndex):
         super().__init__(root, urlconfs)
         for route in self.routes:
             route.endpoint = normalize_endpoint(route.endpoint)
-            # an empty re_path(r"$") under "api/mechanic/" leaves a trailing
-            # slash; lookups strip it, so the index must too
+         
             if len(route.endpoint) > 1:
                 route.endpoint = route.endpoint.rstrip("/") or "/"
 
