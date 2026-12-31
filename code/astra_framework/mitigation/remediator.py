@@ -842,13 +842,7 @@ class Remediator:
 
     def _split_new_findings(self, new_findings: List[Finding]
                             ) -> Tuple[List[Finding], List[Finding]]:
-        """Separate new findings a patch could have caused from ones it could not.
-
-        A patch replaces exactly one function. A new finding at an endpoint
-        served by a function no kept patch touched cannot have been caused by
-        a patch: it was already there, hidden because a scanner check stops at
-        its first hit (e.g. crAPI's mechanic endpoints). If a kept patch is
-        middleware, every endpoint is affected, so nothing is excused."""
+        
         patched = {r.function_name for r in self.results
                    if r.status in ("resolved", "unverified")}
         if not new_findings or not patched:
