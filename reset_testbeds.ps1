@@ -18,7 +18,7 @@ $pythonApps = @(
     @{ Name = "custom_api";   Port = 9104; Args = "-m uvicorn main:app --host 127.0.0.1 --port 9104" }
 )
 
-# Images the mitigation step may rebuild. Each gets a safe "astra-baseline" tag.
+# Images the mitigation steprebuild. Each gets a safe "astra-baseline" tag.
 $dockerImages = @(
     "ghcr.io/paperless-ngx/paperless-ngx:latest",
     "crapi/crapi-identity:latest",
@@ -82,8 +82,7 @@ Write-Step "3. Restoring clean code from replicas_original"
 foreach ($tb in $testbeds) {
     $from = Join-Path $original $tb
     $to   = Join-Path $replicas $tb
-    # /MIR makes the folder identical; /A-:R drops the read-only flag on the
-    # copies so ASTRA can patch them. Runtime folders are left alone.
+  
     $keep = @("__pycache__", ".gradle")
     foreach ($runtimeDir in "crapi\services\identity\bin",
                             "paperless-ngx\docker\compose\consume",
@@ -96,8 +95,7 @@ foreach ($tb in $testbeds) {
     if ($LASTEXITCODE -ge 8) { throw "restore of $tb failed (robocopy $LASTEXITCODE)" }
     Write-Host "  [clean] $tb"
 }
-# ASTRA's own tooling for Paperless (not vulnerable code): overlay Dockerfile
-# used to rebuild the container after a patch, and the route map for mitigation.
+
 $tooling = Join-Path $original "_astra_tooling\paperless-ngx"
 foreach ($f in Get-ChildItem -LiteralPath $tooling -File) {
     Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $replicas "paperless-ngx\$($f.Name)") -Force
@@ -110,7 +108,6 @@ foreach ($s in "start_replicas.ps1", "start_two.ps1", "stop_replicas.ps1") {
 New-Item -ItemType Directory -Force (Join-Path $replicas "paperless-ngx\docker\compose\consume") | Out-Null
 New-Item -ItemType Directory -Force (Join-Path $replicas "paperless-ngx\docker\compose\export")  | Out-Null
 
-# Check: every source file now matches the golden copy.
 $bad = 0
 foreach ($rel in "tmobile_api\main.py", "facebook_api\main.py", "custom_api\main.py", "custom_api\auth.py",
                  "paperless-ngx\src\paperless\views.py", "paperless-ngx\src\documents\views.py") {
@@ -121,7 +118,6 @@ foreach ($rel in "tmobile_api\main.py", "facebook_api\main.py", "custom_api\main
 if ($bad) { throw "$bad file(s) still differ from replicas_original" }
 Write-Host "  [check] source files match replicas_original" -ForegroundColor Green
 
-# ---------------------------------------------------- 4. Docker test beds
 if (-not $SkipDocker) {
     Write-Step "4. Restoring baseline Docker images and recreating containers"
     foreach ($img in $dockerImages) {
@@ -135,7 +131,7 @@ if (-not $SkipDocker) {
         Write-Host "  [image] $img <- baseline"
     }
 
-    # docker compose prints progress on stderr; don't treat that as a failure.
+   
     $ErrorActionPreference = "Continue"
     $crapiDir = Join-Path $replicas "crapi\deploy\docker"
     Write-Host "  [crapi] recreating containers (this takes a minute)"
