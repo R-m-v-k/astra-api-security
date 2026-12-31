@@ -18,7 +18,7 @@ $pythonApps = @(
     @{ Name = "custom_api";   Port = 9104; Args = "-m uvicorn main:app --host 127.0.0.1 --port 9104" }
 )
 
-# Images the mitigation steprebuild. Each gets a safe "astra-baseline" tag.
+
 $dockerImages = @(
     "ghcr.io/paperless-ngx/paperless-ngx:latest",
     "crapi/crapi-identity:latest",
@@ -56,7 +56,7 @@ foreach ($app in $pythonApps) {
               Select-Object -ExpandProperty OwningProcess -Unique
     if (-not $owners) { Write-Host "  [idle ] $($app.Name) (port $($app.Port) free)"; continue }
     foreach ($procId in $owners) {
-        # uvicorn/multiprocessing workers can keep the socket after the parent dies
+
         Get-CimInstance Win32_Process -Filter "ParentProcessId=$procId" -ErrorAction SilentlyContinue |
             ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
         Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue
