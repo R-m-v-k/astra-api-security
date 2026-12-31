@@ -1,4 +1,4 @@
-# ---- Secrets: never commit ----
+# ---- Secrets
 code/groqcloud_api_key
 code/openrouter_api_key
 *api_key*
@@ -7,7 +7,7 @@ code/openrouter_api_key
 # Real config holds test-account passwords; 
 code/astra_framework/config.yaml
 
-# ---- Python ----
+# ---- Python
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -15,20 +15,20 @@ __pycache__/
 venv/
 .pytest_cache/
 
-# ---- Scan output and runtime data ----
+# ---- Scan output and runtime data
 code/astra_framework/reports/*
 !code/astra_framework/reports/.gitkeep
 code/astra_framework/mitigation_backups/
 authorization_log.txt
 
-# ---- Test-bed runtime files ----
+# ---- Test-bed runtime files 
 replicas/**/server.log
 replicas/**/server.err
 replicas/**/server.pid
 replicas/**/*.db
 replicas/**/*.sqlite3
 
-# ---- Large third-party test beds (clone from upstream instead) ----
+# ---- Large third-party test beds (clone from upstream instead) 
 replicas/crapi/
 replicas/paperless-ngx/
 
@@ -38,7 +38,7 @@ replicas_original/
 replicas_snapshots/
 
 
-# ---- Local report-housekeeping helpers (not part of the framework) ----
+# ---- Local report-housekeeping helpers (not part of the framework) 
 code/astra_framework/_summarize_reports.py
 code/astra_framework/audit_reports.py
 code/astra_framework/organize_testbed_reports.py
