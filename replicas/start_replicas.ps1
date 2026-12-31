@@ -1,13 +1,3 @@
-<#
-.SYNOPSIS
-    Starts the breach-replica FastAPI apps
-    (T-Mobile 9101, Facebook 9102).
-
-.DESCRIPTION
-    Writes the PID of each server to a .pid file next to the app so
-    stop_replicas.ps1 can target exactly the right process. This avoids the
-    ambiguous "main.py" match that leaves stale servers holding the port.
-#>
 $ErrorActionPreference = "Stop"
 
 $root = $PSScriptRoot
