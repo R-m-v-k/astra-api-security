@@ -1,8 +1,3 @@
-<#
-.SYNOPSIS
-    Stops the breach-replica FastAPI apps (9101, 9102) using the PID
-    files written by start_replicas.ps1, then confirms the ports are released.
-#>
 $ErrorActionPreference = "SilentlyContinue"
 
 $root = $PSScriptRoot
